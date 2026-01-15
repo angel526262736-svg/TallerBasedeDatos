@@ -1,0 +1,159 @@
+{
+    "type": "MySQLNotebook",
+    "version": "1.0",
+    "caption": "DB Notebook",
+    "content": "\\about\n-- Script SQL para crear la base de datos (agua_db.sql)\nCREATE DATABASE IF NOT EXISTS agua_db;\nUSE agua_db;\n\n-- Tabla de usuarios\nCREATE TABLE IF NOT EXISTS users (\n    id INT AUTO_INCREMENT PRIMARY KEY,\n    email VARCHAR(100) UNIQUE NOT NULL,\n    folio_unico_pagos VARCHAR(16) UNIQUE NOT NULL,\n    telefono VARCHAR(20) NOT NULL,\n    num_residentes INT NOT NULL,\n    nombre VARCHAR(50) NOT NULL,\n    apellido VARCHAR(50) NOT NULL,\n    calle VARCHAR(100) NOT NULL,\n    entre_calle VARCHAR(100) NOT NULL,\n    tomas_agua INT NOT NULL,\n    codigo_postal VARCHAR(10) NOT NULL,\n    codigo_unico VARCHAR(16) UNIQUE NOT NULL,\n    role ENUM('user', 'admin') DEFAULT 'user',\n    password VARCHAR(255) NOT NULL, -- Hashed\n    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);\n\n-- Tabla de facturas (bills)\nCREATE TABLE IF NOT EXISTS bills (\n    id INT AUTO_INCREMENT PRIMARY KEY,\n    user_id INT NOT NULL,\n    periodo VARCHAR(7) NOT NULL, -- Ej. '2026-01'\n    monto_debido DECIMAL(10,2) NOT NULL,\n    monto_pagado DECIMAL(10,2) DEFAULT 0.00,\n    fecha_vencimiento DATE NOT NULL,\n    FOREIGN KEY (user_id) REFERENCES users(id)\n);\n\n-- Tabla de pagos\nCREATE TABLE IF NOT EXISTS payments (\n    id INT AUTO_INCREMENT PRIMARY KEY,\n    bill_id INT NOT NULL,\n    monto DECIMAL(10,2) NOT NULL,\n    fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n    metodo ENUM('fisico', 'digital') NOT NULL,\n    FOREIGN KEY (bill_id) REFERENCES bills(id)\n);\n\n-- Insertar un admin inicial (cambia la contraseña)\nINSERT INTO users (email, folio_unico_pagos, telefono, num_residentes, nombre, apellido, calle, entre_calle, tomas_agua, codigo_postal, codigo_unico, role, password)\nVALUES ('admin@example.com', 'adminfolio', '0000000000', 1, 'Admin', 'Principal', 'Calle Admin', 'Entre Admin', 1, '00000', 'admincode123', 'admin', '$2y$10$K.YourHashedPasswordHere'); -- Usa password_hash('password', PASSWORD_DEFAULT) en PHP para generar hash",
+    "options": {
+        "tabSize": 4,
+        "indentSize": 4,
+        "insertSpaces": true,
+        "defaultEOL": "LF",
+        "trimAutoWhitespace": true
+    },
+    "viewState": {
+        "cursorState": [
+            {
+                "inSelectionMode": true,
+                "selectionStart": {
+                    "lineNumber": 47,
+                    "column": 1
+                },
+                "position": {
+                    "lineNumber": 48,
+                    "column": 261
+                }
+            }
+        ],
+        "viewState": {
+            "scrollLeft": 0,
+            "firstPosition": {
+                "lineNumber": 23,
+                "column": 1
+            },
+            "firstPositionDeltaTop": -10
+        },
+        "contributionsState": {
+            "editor.contrib.folding": {},
+            "editor.contrib.wordHighlighter": false
+        }
+    },
+    "contexts": [
+        {
+            "state": {
+                "start": 1,
+                "end": 1,
+                "language": "mysql",
+                "result": {
+                    "type": "text",
+                    "text": [
+                        {
+                            "type": 2,
+                            "content": "Welcome to the MySQL Shell - DB Notebook.\n\nPress Ctrl+Enter to execute the code block.\n\nExecute \\sql to switch to SQL, \\js to JavaScript and \\ts to TypeScript mode.\nExecute \\help or \\? for help;",
+                            "language": "ansi"
+                        }
+                    ]
+                },
+                "currentHeight": 28,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 6
+                        },
+                        "contentStart": 0,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": []
+        },
+        {
+            "state": {
+                "start": 2,
+                "end": 48,
+                "language": "mysql",
+                "result": {
+                    "type": "text",
+                    "text": [
+                        {
+                            "type": 2,
+                            "index": 0,
+                            "resultId": "5087312d-5d0b-42b1-9665-d1144c9fe6a8",
+                            "content": "OK, 0 records retrieved in 0.76ms"
+                        }
+                    ]
+                },
+                "currentHeight": 41.59375,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 94
+                        },
+                        "contentStart": 56,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 94,
+                            "length": 13
+                        },
+                        "contentStart": 95,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 107,
+                            "length": 657
+                        },
+                        "contentStart": 130,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 764,
+                            "length": 353
+                        },
+                        "contentStart": 795,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 1117,
+                            "length": 300
+                        },
+                        "contentStart": 1137,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 1417,
+                            "length": 404
+                        },
+                        "contentStart": 1471,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 1821,
+                            "length": 76
+                        },
+                        "contentStart": 1821,
+                        "state": 1
+                    }
+                ]
+            },
+            "data": []
+        }
+    ]
+}
